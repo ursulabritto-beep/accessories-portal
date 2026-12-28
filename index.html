@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Accessories Price List</title>
+<style>
+:root{--ink:#17302d;--mut:#5b6d6a;--line:#d5dedc;--bg:#edf1f0;--hot:#a33d1f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:1440px;margin:auto;padding:0 20px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.01em;margin:26px 0 8px}
+.r{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:6px;background:var(--hot);color:#fff;font-weight:600}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.f{display:flex;gap:10px}
+.f input{flex:1;min-width:0}
+.f input,.f select{height:46px;border:1px solid #81938f;border-radius:6px;background:#fff;padding:0 14px}
+.c{display:flex;gap:6px;overflow-x:auto;padding:10px 3px 3px}
+.c button{white-space:nowrap;border:0;background:none;padding:9px 13px;border-radius:6px;cursor:pointer}
+.c button:hover{background:#dde5e3}
+.c button[aria-pressed=true]{background:var(--ink);color:#fff}
+#n{color:var(--mut);margin:16px 0 12px}
+#h{font-size:22px;font-weight:600;margin:0 0 4px;padding-top:26px;border-top:1px solid #81938f}#h+p{color:var(--mut);margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:60px}
+.p{display:flex;flex-direction:column;text-align:left;background:#fff;border:0;border-radius:8px;padding:0;overflow:hidden;cursor:pointer}
+.p:hover{box-shadow:0 0 0 2px var(--ink)}
+.i{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:14px;color:var(--mut)}
+.i{position:relative}.i img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+.t{display:flex;flex-direction:column;flex:1;width:100%;padding:12px 14px 14px;border-top:1px solid var(--bg);overflow-wrap:anywhere}
+.t b{font-weight:600}.t small{font-size:14px;color:var(--mut);margin-bottom:10px}
+.v{margin-top:auto;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:10px;padding:0;width:min(940px,94vw);max-height:94vh;color:inherit}
+dialog::backdrop{background:#0d1c1acc}
+#d .i{aspect-ratio:auto;height:min(64vh,680px)}
+#d .t{padding:16px 22px 20px}#d b{font-size:22px}#d small{font-size:16px}#d .v{font-size:28px}
+.k{display:flex;justify-content:space-between;padding:10px 12px 0}
+.k button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.k button:disabled{opacity:.4;cursor:default}
+@media(max-width:560px){.w{padding:0 12px}h1{font-size:23px;margin:18px 0 8px}.g{grid-template-columns:1fr 1fr;gap:10px}.t{padding:10px}.f select{width:118px;padding:0 6px}.v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="w"><h1>Accessories Price List</h1><p class="r">Retail prices only. All prices are in US$.</p></div>
+<div class="bar"><div class="w">
+<div class="f"><input id="q" type="search" placeholder="Search name, size or finish" aria-label="Search"><select id="o" aria-label="Sort"><option value="">List order</option><option value="a">Lowest price</option><option value="z">Highest price</option><option value="n">Name</option></select></div>
+<div class="c" id="c"></div></div></div>
+<main class="w"><p id="n" aria-live="polite"></p><div class="g" id="g"></div><section id="m"><h2 id="h">Products without a photo</h2><p>Photo still to be added.</p><div class="g" id="u"></div></section></main>
+<dialog id="d" aria-label="Product"><div class="k"><span><button id="a">Previous</button> <button id="s">Next</button></span><button id="x">Close</button></div><div id="b"></div></dialog>
+<script src="products.js"></script>
+<script>
+// Products without a price are hidden until a price is added in products.js
+const P=(window.PRODUCTS||[]).filter(p=>p.price),$=i=>document.getElementById(i);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+P.forEach(p=>p.k=norm([p.category,p.name,p.details].join(' ')));
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const NP='No photo';
+let cat='',list=[],at=0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function fill(box,p){
+  const i=el('span','i');
+  if(p.photo){const m=el('img');m.loading='lazy';m.alt=p.name;m.src=p.photo;m.onerror=()=>i.textContent='No photo';i.append(m)}else i.textContent='No photo';
+  const t=el('span','t');t.append(el('b','',p.name),el('small','',p.details),el('span','v',usd.format(p.price)));
+  box.replaceChildren(i,t)}
+function show(i){at=i;fill($('b'),list[i]);$('a').disabled=!i;$('s').disabled=i==list.length-1;if(!$('d').open)$('d').showModal()}
+function draw(){
+  const w=norm($('q').value).split(/\s+/).filter(Boolean),o=$('o').value;
+  list=P.filter(p=>(!cat||(cat==NP?!p.photo:p.category==cat))&&w.every(x=>p.k.includes(x)));
+  if(o=='n')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(o)list.sort((a,b)=>o=='a'?a.price-b.price:b.price-a.price);
+  list=[...list.filter(p=>p.photo),...list.filter(p=>!p.photo)];
+  $('n').textContent=list.length?list.length+(list.length==1?' product':' products')+'':'No products found. Try another word or category.';
+  const cards=list.map((p,i)=>{const b=el('button','p');fill(b,p);if(!p.photo)b.firstChild.remove();b.onclick=()=>show(i);return b}),k=list.filter(p=>p.photo).length;
+  $('g').replaceChildren(...cards.slice(0,k));$('u').replaceChildren(...cards.slice(k));$('g').hidden=!k;$('m').hidden=k==list.length}
+['',...new Set(P.map(p=>p.category)),...(P.some(p=>!p.photo)?[NP]:[])].forEach(c=>{const b=el('button','',c||'All');b.setAttribute('aria-pressed',c==cat);b.onclick=()=>{cat=c;[...$('c').children].forEach(x=>x.setAttribute('aria-pressed',x==b));draw();if(scrollY>90)scrollTo(0,90)};$('c').append(b)});
+$('q').oninput=$('o').onchange=draw;
+$('a').onclick=()=>show(at-1);$('s').onclick=()=>show(at+1);$('x').onclick=()=>$('d').close();
+$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};
+$('d').onkeydown=e=>{if(e.key=='ArrowLeft'&&at)show(at-1);if(e.key=='ArrowRight'&&at<list.length-1)show(at+1)};
+draw();
+</script>
+</body>
+</html>
