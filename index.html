@@ -53,7 +53,7 @@ dialog::backdrop{background:#0d1c1acc}
 <script src="products.js"></script>
 <script>
 // Products without a price are hidden until a price is added in products.js
-const P=(window.PRODUCTS||[]).filter(p=>p.price),$=i=>document.getElementById(i);
+const P=(window.PRODUCTS||[]).filter(p=>p.price&&!(window.HIDDEN_CATEGORIES||[]).includes(p.category)),$=i=>document.getElementById(i);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 P.forEach(p=>p.k=norm([p.category,p.name,p.details].join(' ')));
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});

@@ -1,5 +1,8 @@
 // One product per line. To change a price, edit the number after "price".
 // price: null hides the product. photo: null lists it under "Products without a photo".
+// Categories listed here are hidden. To show Books again, change this to []
+window.HIDDEN_CATEGORIES = ["Books"];
+
 window.PRODUCTS = [
 {"category": "Mirrors", "name": "Contemporary", "details": "Concave Sculpture · Øx56 · Custom Finishes", "price": 11740, "photo": "photos-1/010.webp"},
 {"category": "Pillows", "name": "Sydney", "details": "Pillow · 24x5x24 · Mona Velvet Terracota (Q3107)", "price": null, "photo": "photos-1/012.webp"},

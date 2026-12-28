@@ -15,6 +15,7 @@ The site address appears on that same page after a few minutes.
 
 - **Price:** open `products.js` on GitHub, click the pencil, change the number after `"price"` and commit. `null` hides the product; add a price and it appears again.
 - **New product:** copy a line, change its details and upload the photo to one of the `photos-` folders.
+- **Hide a category:** add its name to `HIDDEN_CATEGORIES` at the top of `products.js`, for example `["Books"]`.
 - **Remove:** delete the product's line.
 
 ## Important
